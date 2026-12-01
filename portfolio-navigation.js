@@ -33,6 +33,13 @@
       for (const link of chapterLinks) {
         if (link.hash === "#" + activeId) {
           link.setAttribute("aria-current", "location");
+          const nav = link.closest("nav");
+          if (nav && nav.scrollWidth > nav.clientWidth) {
+            const viewport = nav.getBoundingClientRect();
+            const tab = link.getBoundingClientRect();
+            if (tab.right > viewport.right) nav.scrollLeft += tab.right - viewport.right;
+            if (tab.left < viewport.left) nav.scrollLeft -= viewport.left - tab.left;
+          }
         } else {
           link.removeAttribute("aria-current");
         }
