@@ -2,300 +2,68 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="陈佳茜个人作品集。兰州大学（985），关注 AI 产品运营、B 端工作流、商业化策略与增长。">
-  <title>陈佳茜｜AI 产品运营与商业化策略 · 个人作品集</title>
-  <link rel="stylesheet" href="style-v12.css">
-  <link rel="stylesheet" href="review-v14.css">
-  <link rel="stylesheet" href="portfolio-chapters.css">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="陈佳茜 Chen Jiaxi — Interactive Career Workspace. Global Business × AI × Product × Growth.">
+  <meta name="theme-color" content="#111b2a">
+  <title>陈佳茜 Chen Jiaxi — Career Workspace</title>
+  <link rel="stylesheet" href="workspace.css">
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="business.css">
+  <script type="module" src="app.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="#top" aria-label="返回首页">CJC<span class="brand-dot">.</span><small>陈佳茜</small></a>
-    <nav class="chapter-nav" aria-label="章节导航">
-      <a href="#top" data-chapter-link aria-current="location">岗位匹配</a>
-      <a href="#case-chapter" data-chapter-link>业务诊断</a>
-      <a href="#work-chapter" data-chapter-link>AI 工具</a>
-      <a href="#content-chapter" data-chapter-link>内容转化</a>
-      <a href="#research-chapter" data-chapter-link>商业研究</a>
-      <a href="#contact-chapter" data-chapter-link>联系与到岗</a>
-    </nav>
-    <a class="nav-cta" href="#contact-chapter">联系我 <span aria-hidden="true">↗</span></a>
-    <div class="chapter-progress" id="chapter-progress" aria-hidden="true"></div>
+  <a class="skip" href="#main">跳到正文 · Skip to content</a>
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <a class="brand" href="#home"><span class="monogram">CJ</span><span><b>Chen Jiaxi</b><small>Career Workspace</small></span></a>
+      <nav id="nav" aria-label="站点导航"></nav>
+      <div class="toolbar-actions">
+        <button id="search-toggle" class="quiet" type="button" aria-label="搜索工作区">⌕ <kbd>Ctrl K</kbd></button>
+        <button id="lang-toggle" class="quiet" type="button" aria-label="Switch language">EN</button>
+        <button id="theme-toggle" class="quiet" type="button" aria-label="切换主题" aria-pressed="false">◐</button>
+      </div>
+    </div>
+    <div class="reading" aria-hidden="true"></div>
   </header>
-
-
-  <main>
-    <section id="top" class="chapter-section home-chapter" aria-label="核心优势与岗位匹配">
-    <section class="hero shell" aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="hero-name">陈佳茜 · 兰州大学（985）<span>工商管理硕士 · 2028 届</span></p>
-        <ul class="availability-line" aria-label="实习到岗条件">
-          <li>可立即到岗</li><li>每周 5 天</li><li>可实习 6 个月及以上</li>
-        </ul>
-        <h1 id="hero-title">找准转化断点，<br><span>把规则做成工具。</span></h1>
-        <p class="hero-role">AI 产品运营 · B 端工作流 · 商业化策略与增长</p>
-        <ul class="hero-usps" aria-label="三项核心优势">
-          <li><strong>定位转化断点</strong><span>拆销售漏斗，找出用户卡在哪一步。</span></li>
-          <li><strong>把 SOP 做成工具</strong><span>设计字段、校验规则和人工复核节点。</span></li>
-          <li><strong>把洞察变成行动</strong><span>用商业研究做判断，再用脚本、内容和真实交易验证。</span></li>
-        </ul>
-        <div class="hero-actions"><a class="button button-primary" href="#proof">看代表项目</a><a class="button" href="#attendance-demo">体验出勤模拟</a></div>
-        <div class="hero-quickproof" aria-label="四项核心成果">
-          <div data-evidence="ai"><strong>7 项</strong><span>可复用业务工具</span></div>
-          <div data-evidence="content"><strong>38 万+</strong><span>公众号累计浏览</span></div>
-          <div data-evidence="strategy content"><strong><small>约</small> 10 万</strong><span>助农直播 GMV</span></div>
-          <div data-evidence="ai strategy"><strong>1 小时</strong><span>三类销转分析，原约 2 天</span></div>
-        </div>
-        <div class="perspective-switch" role="group" aria-label="按岗位视角突出成果">
-          <button type="button" data-perspective="all" aria-pressed="true">全部成果</button>
-          <button type="button" data-perspective="ai" aria-pressed="false">AI 产品与工作流</button>
-          <button type="button" data-perspective="strategy" aria-pressed="false">商业化与策略</button>
-          <button type="button" data-perspective="content" aria-pressed="false">内容与增长</button>
-        </div>
-        <p class="perspective-note" id="perspective-note" aria-live="polite">选择岗位视角，高亮对应指标和代表案例。</p>
-      </div>
-      <div class="hero-visual"><div class="photo-frame"><img src="assets/portrait.png" alt="陈佳茜在傍晚湖边的个人照片" fetchpriority="high"></div></div>
-    </section>
-    <section id="proof" class="proof-section section-pad" aria-labelledby="proof-title">
-      <div class="shell">
-        <div class="section-heading"><div><h3 id="proof-title">代表项目</h3></div></div>
-        <div class="proof-focus" aria-label="三项代表项目">
-          <a class="proof-focus-card proof-focus-lead" data-evidence="strategy ai" href="#case"><span>网易 · 策略运营</span><strong>2 天 → 1 小时</strong><p>将三类销转分析流程工具化；通过同口径漏斗复盘定位付费端断点。</p><b>看经营诊断与底稿 →</b></a>
-          <a class="proof-focus-card" data-evidence="strategy content" href="#litchi"><span>樟海镇 · 直播电商</span><strong>3 场直播</strong><p><strong class="inline-result">零坑位费纯 CPS，达人合作 ROI 约 1:9。</strong>走访供给、推进本地达人合作与直播复盘。</p><b>看直播项目与原图 →</b></a>
-          <a class="proof-focus-card" data-evidence="content" href="#gallery-content"><span>学院 · 新媒体运营</span><strong>495 篇</strong><p>从栏目策划到发布复盘，累计获得 38.8 万次浏览。</p><b>看内容作品与后台 →</b></a>
-        </div>
-
-        <div class="operating-loop" aria-label="工作方法"><span>我的工作方法</span>
-          <ol><li>理解业务</li><li>校准口径</li><li>定位断点</li><li>设计动作</li><li>沉淀工具</li><li>人工复核</li></ol>
-        </div>
-        <p class="profile-aside" id="about">工作中拆漏斗、做规则，镜头前也策划和制作舞蹈短视频，单条 <a href="#personal-creation">78 万播放</a>。</p>
-</div>
-    </section>
-    </section>
-    <section id="case-chapter" class="chapter-section" aria-labelledby="case-chapter-title">
-      <div class="chapter-shell shell">
-        <h2 class="chapter-heading" id="case-chapter-title">业务诊断与增长策略</h2>
-        <dl class="chapter-intro" aria-label="项目速览"><div><dt>背景</dt><dd>网易初中课程销售波动，订单与投入产出比同时下滑。</dd></div><div><dt>我的动作</dt><dd>复核统计口径，按入组、加微、到课和付费拆漏斗。</dd></div><div><dt>结果</dt><dd>付费人头率 4.33% → 1.97%，将优先核查动作写进周会底稿。</dd></div></dl>
-      </div>
-    <section id="case" class="case-section section-pad" data-evidence="strategy" aria-labelledby="case-title">
-      <div class="shell">
-        <div class="section-heading light"><div><h3 id="case-title">网易经营复盘｜定位付费端断点</h3></div><p class="heading-aside">网易 · 新世界初中业务<br>独立撰写周会与月度经营复盘（MOS）底稿</p></div>
-        <div class="case-frame">
-          <nav class="case-local-nav" aria-label="案例目录">
-            <a href="#case-phenomenon">业务背景</a>
-            <a href="#case-diagnosis">核心挑战</a>
-            <a href="#case-action">我的动作</a>
-            <a href="#case-evidence">设计与底稿</a>
-            <a href="#case-outcome">交付结果</a>
-          </nav>
-          <div class="case-content">
-        <p class="case-snapshot"><strong>一句话结论：</strong>订单和投入产出比同步下滑；同口径对比后，优先核查体验课后的付费转化，而非只盯前端到课。</p><div class="case-layout"><aside class="case-visual" aria-label="0930 与 1004 期经营漏斗对比">
-
-  <div class="case-score"><div><span>市场端订单</span><strong>1,866 → 1,304</strong></div><div><span>首周期投入产出比</span><strong>2.25 → 1.57</strong></div></div>
-  <div class="funnel-heading"><span>李珍达人销售入组样本</span><strong>0930 → 1004</strong></div>
-  <div class="funnel-legend"><i></i>0930 期 <i></i>1004 期</div>
-  <div class="funnel-stage"><div><span>01 / 销售实际入组量</span><strong>900 <i>→</i> 711</strong></div><div class="funnel-bars"><span style="--w:100%"></span><span style="--w:79%"></span></div></div>
-  <div class="funnel-stage"><div><span>02 / 加微率</span><strong>85.7% <i>→</i> 80.6%</strong></div><div class="funnel-bars"><span style="--w:100%"></span><span style="--w:94%"></span></div></div>
-  <div class="funnel-stage"><div><span>03 / 到课率</span><strong>52.8% <i>→</i> 51.3%</strong></div><div class="funnel-bars"><span style="--w:100%"></span><span style="--w:97%"></span></div></div>
-  <div class="funnel-stage funnel-alert"><div><span>04 / 首周期付费人头率</span><strong>4.33% <i>→</i> 1.97%</strong></div><div class="funnel-bars"><span style="--w:100%"></span><span style="--w:45.5%"></span></div><b>最大断点：付费段下降 2.36 个百分点</b></div>
-  <p class="funnel-note">前一期为 100%。达人入组样本单独比较。</p>
-</aside>
-<div class="case-story"><div class="case-step" id="case-phenomenon"><b>01 / 看到现象</b><h3>ROI 和报名订单下降，<br>问题到底在哪一段？</h3><p><strong>订单 1,866 → 1,304；首周期投入产出比 2.25 → 1.57。</strong></p><ul><li>核对两期统计口径，区分市场总盘与销售入组样本。</li><li>按入组、加微、到课和付费逐层追踪。</li></ul></div><div class="case-step" id="case-diagnosis"><b>02 / 拆开路径</b><h3>到课变化有限，<br>付费端下降更明显。</h3><p><strong>到课率 -1.5 个百分点，付费人头率 -2.36 个百分点。</strong></p><ul><li>同一达人样本中，付费率降幅是四个环节里最大的。</li><li>优先核查体验课到付费之间的决策环节。</li></ul></div><div class="case-step" id="case-action"><b>03 / 形成动作</b><h3>把“可能”变成<br>下一步可核查的任务。</h3><p><strong>把诊断写进周会核查清单。</strong></p><ul><li>按年级、来源和销售拆分样本。</li><li>抽查到课未成交对话，复核需求判断与课程权益表达。</li></ul></div></div></div>
-        <p class="case-transfer">可迁移的方法：从业务现象出发，先校准指标口径，再定位变化最大的环节，最后把核查动作沉淀进团队流程。</p>
-        <div class="talent-matrix" aria-label="达人渠道六维分析矩阵"><div class="talent-matrix-head"><div><span>ANOTHER BUSINESS DECISION / 达人经营</span><h3>评估达人，不能只看带来多少单。</h3></div><p>我用六个维度判断流量是否能持续转化，避免把“高粉丝量”直接当作“高业务价值”。</p></div><div class="talent-matrix-grid"><div><b>01 平台</b><span>流量结构与表达空间</span></div><div><b>02 账号</b><span>内容供给与生命周期</span></div><div><b>03 达人</b><span>粉丝画像与信任关系</span></div><div><b>04 主讲 IP</b><span>达人与老师的表达适配</span></div><div><b>05 年级画像</b><span>用户需求和课程匹配</span></div><div><b>06 销售承接</b><span>首联、到课与体验后跟进</span></div></div><strong class="talent-matrix-conclusion">决策输出：让达人、主讲、年级与承接方式形成匹配组合。</strong></div>
-        <div class="case-evidence" id="case-evidence">
-          <div class="case-evidence-intro"><span>WEEKLY BUSINESS REVIEW / 原始周会底稿</span><h3>不止画一张漏斗图，<br>还要解释变化如何发生。</h3><p>我独立撰写 0424、0917、1016 三版周会底稿及 10 月初中月度经营复盘（MOS）底稿，持续追踪订单、投入产出比、用户价值与到课付费漏斗。</p></div>
-          <button class="image-open" data-full="assets/evidence/mos-goals.png" aria-label="放大查看五期量级目标和实际趋势"><img src="assets/evidence/mos-goals.png" alt="五期目标单量与实际预估单量趋势的原始底稿图表" loading="lazy"><span>五期量级目标与实际趋势 · 点击放大</span></button>
-          <button class="image-open" data-full="assets/evidence/mos-conversion.png" aria-label="放大查看订单与 LTV 的跨期分析图"><img src="assets/evidence/mos-conversion.png" alt="0930 至 1008 期总单量与 E1 LTV 的原始底稿图表" loading="lazy"><span>订单量与 E1 LTV 的跨期观察 · 点击放大</span></button>
-        </div>
-        <div class="case-outcome" id="case-outcome"><span>交付结果</span><p><strong>周会核查清单与数据工具。</strong>把字段、分母和异常规则固化下来，后续复盘可沿同一口径回查。</p></div>
+  <main id="main">
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-intro">
+          <div class="identity"><img src="assets/portrait.png" width="56" height="56" alt="陈佳茜"><div><span class="eyebrow">Interactive Career Workspace</span><p id="hero-education">兰州大学（985） · 工商管理硕士 · 2028 届</p></div></div>
+          <h1 id="hero-title">陈佳茜 <span lang="en">Chen Jiaxi</span></h1>
+          <p class="proposition" id="hero-proposition">将商业洞察转化为产品、工具与增长。</p>
+          <p class="proposition-en" id="hero-secondary" lang="en">Turning Business Insights into Products and Growth.</p>
+          <p id="hero-availability" class="availability">可立即到岗 · 每周 5 天 · 可实习 6 个月及以上</p>
+          <div id="hero-actions" class="actions">
+            <a class="primary" href="#projects">探索作品</a><a href="#roles">匹配岗位</a><a href="#recruiter">查看简历</a><a href="#contact">联系我</a>
           </div>
+          <div id="hero-focus" class="hero-focus" aria-live="polite"></div>
         </div>
+        <div class="career-system" id="career-system" aria-label="Interactive Career System"></div>
+        <div id="hero-metrics" class="metrics" aria-label="代表成果"></div>
       </div>
     </section>
-    </section>
-    <section id="work-chapter" class="chapter-section" aria-labelledby="work-chapter-title">
-      <div class="chapter-shell shell">
-        <h2 class="chapter-heading" id="work-chapter-title">AI 工具与工作流落地</h2>
-        <dl class="chapter-intro" aria-label="项目速览"><div><dt>背景</dt><dd>销转分析、出勤核查和销售对话归因涉及大量重复操作。</dd></div><div><dt>我的动作</dt><dd>把 SOP 拆成字段、校验、异常拦截与人工复核。</dd></div><div><dt>结果</dt><dd>7 项工具交付，三类销转分析约 2 天 → 约 1 小时。</dd></div></dl>
-      </div>
-    <section class="workflow-section section-pad" id="workflow"><div class="shell"><div class="workflow-heading"><div><h3>三类销转分析｜工具化前后</h3></div></div><figure class="time-compare" aria-label="三类销转分析耗时对比">
-  <figcaption>同一任务，约 2 天缩短到约 1 小时</figcaption>
-  <ol>
-    <li><span>手工流程</span><span class="time-track" aria-hidden="true"><span style="--share:100%"></span></span><strong>约 2 天</strong></li>
-    <li><span>工具化后</span><span class="time-track" aria-hidden="true"><span style="--share:6.25%"></span></span><strong>约 1 小时</strong></li>
-  </ol>
-  <small>条长按 8 小时工作日折算，仅作对比示意。</small>
-</figure><div class="workflow-tabs"  aria-label="工作方式对比"><button type="button" class="workflow-tab active" data-flow="manual" aria-pressed="true">原有手工流程</button><button type="button" class="workflow-tab" data-flow="system" aria-pressed="false">AI 工具化后</button></div><div class="workflow-stage" aria-live="polite"><div class="workflow-time"><span>三类销转分析</span><strong id="workflow-time">约 2 天</strong></div><ol id="workflow-steps"><li>跨表导出，用 VLOOKUP 和透视表整理</li><li>人工确认分母与异常订单</li><li>重复制作分析结果</li></ol><div class="workflow-result"><span>经营复盘的变化</span><p id="workflow-result">同一问题每次都需要重新拆表，口径容易散落在个人经验里。</p></div></div><a class="workflow-link" href="#work">查看真实工具与出勤演示</a></div></section>
-    <section id="work" class="work-section section-pad" data-evidence="ai" aria-labelledby="work-title">
-      <div class="shell">
-        <div class="section-heading"><div><h3 id="work-title">七项工具｜按业务环节查看</h3></div><p class="heading-aside">4 个业务平台、1 项专项工具、2 个浏览器扩展。</p></div>
-        <div class="tool-matrix" aria-label="业务工具结构图"><div class="tool-matrix-heading"><div><span>TOOL SYSTEM / 4 + 1 + 2</span><h3>把七项工具放回业务链路。</h3></div><p>运营执行、经营诊断、出勤交付与用户研究，共用一套“输入—规则—复核—交付”的思路。</p></div><div class="tool-groups">
-  <section class="tool-group"><h4>4 个业务平台</h4>
-    <div class="tool-matrix-grid"><a href="#workbench-feature"><b>01 / 运营执行</b><strong>综合内部工作台</strong><span>统一课程物料与业务入口</span></a><a href="#analysis-tool"><b>02 / 经营诊断</b><strong>销转数据分析平台</strong><span>主讲、达人、渠道三类分析</span></a><a href="#attendance-demo"><b>03 / 出勤交付</b><strong>飞书 Base 工作流</strong><span>生成、异常拦截与人工复核</span></a><a href="#intern-tool"><b>04 / 新人培养</b><strong>实习生 7 天地图</strong><span>任务路径与业务知识</span></a></div>
-  </section>
-  <section class="tool-group"><h4>1 项专项工具</h4>
-    <div class="tool-matrix-grid"><a href="#attribution-process"><b>05 / 用户研究</b><strong>销售异议归因工作台</strong><span>AI 初筛、人工标注与归因</span></a></div>
-  </section>
-  <section class="tool-group"><h4>2 个浏览器扩展</h4>
-    <div class="tool-matrix-grid"><div><b>06 / 数据连接</b><strong>出勤卡片数据抓取桥</strong><span>从已登录页面只读提取结构化数据</span></div><div><b>07 / 数据连接</b><strong>游客链只读助手</strong><span>服务包、直播间与游客链复核</span></div></div>
-  </section>
-</div></div>
-        <p class="tool-access-note" id="tool-access-note">原链接在新标签页打开。截图和站内演示可直接查看。</p>
-        <article class="workbench-feature" id="workbench-feature"><button class="workbench-image image-open" type="button" data-full="assets/evidence/workbench.png" aria-label="放大查看综合工作台页面"><img src="assets/evidence/workbench.png" alt="新世界综合内部工作台真实首页" loading="lazy"><span class="preview-badge">站内预览 ↗</span></button><div class="workbench-copy"><span>网易 / 综合内部工作台</span><h3>课程物料、数据分析与课前支持，进入同一个工作台。</h3><p><strong>统一分散入口。</strong>我把一线 SOP 拆成字段、规则和异常处理，完成页面与工具交付。</p><div class="tool-actions"><a href="https://7d61cb86.new-world-internal-workbench.pages.dev/home" target="_blank" rel="noopener noreferrer" aria-describedby="tool-access-note">打开实际工作台</a><small class="tool-permission">可能需内部权限 · 附站内演示</small><button class="image-open" type="button" data-full="assets/evidence/workbench.png">查看页面截图</button><a href="#workbench-demo">站内演示</a></div></div></article>
-        <div class="real-tools-grid">
-          <article class="real-tool" id="analysis-tool"><button class="image-open" type="button" data-full="assets/evidence/analysis-platform.png" aria-label="放大查看数据分析平台页面"><img src="assets/evidence/analysis-platform.png" alt="主讲与销转数据分析平台页面" loading="lazy"><span class="preview-badge">站内预览 ↗</span></button><div><span>01 / DATA</span><h3>销转与主讲数据分析</h3><p><strong>约 2 天 → 约 1 小时。</strong>主讲、达人、渠道三类分析按字段和分母回查。</p><div class="tool-actions"><a href="https://main.new-world-training.pages.dev/data-analysis/" target="_blank" rel="noopener noreferrer" aria-describedby="tool-access-note">打开实际平台</a><small class="tool-permission">可能需内部权限 · 附站内演示</small><button class="image-open" type="button" data-full="assets/evidence/analysis-platform.png">查看截图</button><a href="#workflow">站内演示</a></div></div></article>
-          <article class="real-tool" id="intern-tool"><button class="image-open" type="button" data-full="assets/evidence/intern-map.png" aria-label="放大查看七天成长地图页面"><img src="assets/evidence/intern-map.png" alt="新世界实习生七天成长地图页面" loading="lazy"><span class="preview-badge">站内预览 ↗</span></button><div><span>02 / LEARNING</span><h3>实习生 7 天地图</h3><p><strong>任务与知识做成路径。</strong>帮助新人按步骤理解业务并完成任务。</p><div class="tool-actions"><a href="https://xinshijie-training-camp-day1-day7.netlify.app/" target="_blank" rel="noopener noreferrer" aria-describedby="tool-access-note">打开实际地图</a><button class="image-open" type="button" data-full="assets/evidence/intern-map.png">查看截图</button><a href="#intern-demo">站内演示</a></div></div></article>
-        </div>
-        <div class="secondary-tools"><article><span>03 / FEISHU BASE</span><strong>出勤卡片工作流</strong><small>输入 → 匹配 → 异常拦截 → 人工复核 → 归档</small><div class="tool-actions"><a href="https://my.feishu.cn/share/base/webpage/shrcnh2q9KZIKNFUDsiqb58P8Sh" target="_blank" rel="noopener noreferrer" aria-describedby="tool-access-note">打开飞书分享页</a><small class="tool-permission">可能需内部权限 · 附站内演示</small><a href="#attendance-demo">站内演示</a></div></article><article><span>04 / USER RESEARCH</span><strong>销售异议归因工作台</strong><small>3,000+ 对话：AI 候选提取与人工标注</small><div class="tool-actions"><a href="https://time-objection-review.pages.dev/" target="_blank" rel="noopener noreferrer" aria-describedby="tool-access-note">打开实际归因工具</a><a href="#attribution-process">站内演示</a></div></article></div>
-        <div class="attribution-process" id="attribution-process"><strong>销售对话归因：从原始记录到可复盘的问题类型</strong><div><span>对话输入</span><i>→</i><span>AI 初筛候选语句</span><i>→</i><span>人工判断购买障碍</span><i>→</i><span>形成归因复盘</span></div>
-          <div class="attribution-demo">
-            <p><strong>先让 AI 标出可能的异议，再核实家长真正卡在哪一步。</strong></p>
-            <ul class="module-metrics" aria-label="归因示例速览"><li><strong>3,000+</strong> 对话 AI 初筛</li><li><strong>3</strong> 个典型场景</li><li><strong>2</strong> 步判断</li></ul>
-            <p>以下对话根据项目典型场景改写。</p>
-            <div class="attribution-options" role="group" aria-label="选择家长异议">
-              <button type="button" data-attribution-scenario="schedule" aria-pressed="true" class="active">时间冲突</button>
-              <button type="button" data-attribution-scenario="value" aria-pressed="false">价格顾虑</button>
-              <button type="button" data-attribution-scenario="compare" aria-pressed="false">已有补习</button>
-            </div>
-            <dl class="attribution-results" aria-live="polite">
-              <div><dt>家长怎么说</dt><dd id="attribution-quote">平时放学就挺晚，周末也排满了。</dd></div>
-              <div><dt>AI 初筛</dt><dd id="attribution-ai">时间冲突。</dd></div>
-              <div><dt>人工核实</dt><dd id="attribution-review">确认近期考试、假期和可安排的课次，再区分长期冲突和暂缓报名。</dd></div>
-            </dl>
-          </div>
-        </div>
-        <div class="tool-demo-grid">
-          <section class="tool-demo-card" id="workbench-demo" aria-labelledby="workbench-demo-title">
-            <h3 id="workbench-demo-title">综合工作台 · 站内演示</h3>
-            <p>从任务进入下一步，体验工作台如何把分散入口串起来。</p>
-            <ul>
-              <li><a href="#workflow">复盘销售转化</a></li>
-              <li><a href="#attendance-demo">生成课前出勤卡片</a></li>
-              <li><a href="#intern-demo">安排新人上手任务</a></li>
-            </ul>
-          </section>
-          <section class="tool-demo-card" id="intern-demo" aria-labelledby="intern-demo-title">
-            <h3 id="intern-demo-title">实习生地图 · 站内演示</h3>
-            <p>试着完成一张新人练习任务卡。勾选进度只在当前页面显示。</p>
-            <fieldset>
-              <legend>示例任务 · 熟悉课前出勤流程</legend>
-              <label><input type="checkbox"> 认识课程与报名口径</label>
-              <label><input type="checkbox"> <a href="#attendance-demo">跑一次出勤模拟</a></label>
-              <label><input type="checkbox"> 记录异常与复核动作</label>
-            </fieldset>
-          </section>
-        </div>
-        <details class="workflow-reference evidence-drawer" id="workflow-rules">
-  <summary>看出勤流程、关键字段与异常规则</summary>
-  <p>流程与字段为脱敏示意，可直接对照下方模拟器。</p>
-  <ol class="tool-flow"><li>导入报名</li><li>匹配课程</li><li>校验异常</li><li>人工复核</li><li>归档</li></ol>
-  <table class="field-rules">
-    <caption>关键字段与异常处理</caption>
-    <thead><tr><th scope="col">字段</th><th scope="col">校验</th><th scope="col">处理动作</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">期次、课程、主讲</th><td>是否匹配当期排课</td><td>不匹配则停止，核对排课</td></tr>
-      <tr><th scope="row">期次、课程、来源</th><td>跨期或跨渠道记录是否重复</td><td>停止合并，确认记录归属</td></tr>
-      <tr><th scope="row">历史到课率</th><td>缺失、待确认的 0 值</td><td>先补齐数据或核实历史 0 值</td></tr>
-      <tr><th scope="row">直播类型</th><td>真实直播或伪直播</td><td>先确认计算规则，再生成卡片</td></tr>
-    </tbody>
-  </table>
-</details>
-<div class="demo-panel" id="attendance-demo" data-evidence="ai"><div class="demo-intro"><span>INTERACTIVE / 模拟数据</span><h3>亲手试一次：出勤卡片如何拦截异常？</h3><p>字段齐全才算预估到课人数，出现异常就停下复核。</p><ul class="module-metrics" aria-label="正常场景示例"><li><strong>200</strong> 模拟报名</li><li><strong>52.8%</strong> 模拟历史到课率</li><li><strong>106</strong> 预估到课</li></ul></div>
-          <div class="demo-presets" aria-label="模拟场景"><button type="button" data-demo="normal">正常场景</button><button type="button" data-demo="zero">历史 0 值</button><button type="button" data-demo="missing">缺少历史数据</button><button type="button" data-demo="duplicate">跨渠道重复</button><button type="button" data-demo="periodDuplicate">跨期重复</button><button type="button" data-demo="pseudo">伪直播误入</button><button type="button" data-demo="unmatched">课程未匹配</button></div>
-          <div class="demo-body"><form id="attendance-form"><label>模拟报名人数<input name="enrolled" type="number" min="0" max="100000" value="200" required></label><label>历史到课率（%）<input name="rate" type="number" min="0" max="100" step="0.1" value="52.8" placeholder="留空代表缺少数据"></label><label>直播类型<select name="liveType"><option value="real">真实直播</option><option value="pseudo">绿底伪直播</option></select></label><label class="check"><input name="matched" type="checkbox" checked> 课程已匹配</label><label class="check"><input name="duplicate" type="checkbox"> 跨渠道发现重复记录</label><label class="check"><input name="periodDuplicate" type="checkbox"> 跨期发现重复记录</label><label class="check"><input name="rateConfirmed" type="checkbox"> 历史 0 值已人工确认</label><button type="submit">运行模拟校验 →</button></form><div class="demo-output" role="status" aria-live="polite"><span>模拟结果</span><strong id="demo-result">等待运行</strong><p id="demo-explain">选择场景，查看计算结果或需要人工复核的异常。</p><div class="demo-check-panel"><b id="demo-check-label">自动校验清单</b><ul id="demo-checks"><li>选择场景后显示逐项判断</li></ul></div><div class="demo-state"><strong id="demo-state-label">待处理</strong><span>待处理 <i>→</i> 自动校验 <i>→</i> 人工复核 <i>→</i> 归档</span></div></div></div>
-        </div>
-        <p class="ownership-line">我的做法：先把运营 SOP 写成字段、计算规则和异常分支，再制作页面、设置人工复核节点，交付团队使用。</p>
-      </div>
-    </section>
-    </section>
-    <section id="content-chapter" class="chapter-section" aria-labelledby="content-chapter-title">
-      <div class="chapter-shell shell">
-        <h2 class="chapter-heading" id="content-chapter-title">内容与商业转化</h2>
-        <dl class="chapter-intro" aria-label="项目速览"><div><dt>背景</dt><dd>家长、直播买家与内容观众，各有不同的决策顾虑。</dd></div><div><dt>我的动作</dt><dd>按场景做脚本、开场钩子、达人合作和交易流程。</dd></div><div><dt>结果</dt><dd>5 条开营成片 · 荔枝直播约 10 万元成交 · 舞蹈单条 78 万播放。</dd></div></dl>
-      </div>
-    <section class="video-section section-pad" data-evidence="content" id="videos" aria-labelledby="video-title"><div class="shell"><div class="section-heading"><div><h3 id="video-title">开营与 AIGC 成片｜从用户顾虑到行动入口</h3></div><p class="heading-aside"><strong>5 条开营成片交付销售使用。</strong>按年级拆解家长关切，再设计脚本、分镜与行动入口。</p></div><div class="video-primary"><div class="video-display"><video controls preload="none" playsinline poster="assets/evidence/camp-grade9.jpg" src="assets/videos/李珍初三开营视频.mp4" aria-label="初三英才班开营视频"></video></div><div class="video-copy"><span>GRADE 09 / 01:23</span><h3>初三：先讲清时间压力，<br>再让家长相信方法。</h3><p>从中考阶段的学习节奏，到李珍的“多题归一”方法、师资协同与进直播间的具体行动，内容围绕家长决策顺序展开。</p><div class="video-pill">真实成片</div><div class="video-pill">销售端课前使用</div></div></div><div class="video-grid"><article class="video-card"><video controls preload="none" playsinline poster="assets/evidence/camp-grade7-a.jpg" src="assets/videos/李珍初一开营视频（含建昆）.mp4" aria-label="初一开营视频，含建昆"></video><h3>初一 · 建昆版本</h3><p>初中适应期：从学习变化建立家长共鸣。</p><small>02:01 · 成片</small></article><article class="video-card"><video controls preload="none" playsinline poster="assets/evidence/camp-grade7-b.jpg" src="assets/videos/李珍初一开营视频（含刘梦）.mp4" aria-label="初一开营视频，含刘梦"></video><h3>初一 · 刘梦版本</h3><p>同一年级，依据配课阵容调整内容表达。</p><small>02:01 · 成片</small></article><article class="video-card"><video controls preload="none" playsinline poster="assets/evidence/camp-grade8-a.jpg" src="assets/videos/李珍初二开营视频（含建昆）.mp4" aria-label="初二开营视频，含建昆"></video><h3>初二 · 建昆版本</h3><p>聚焦知识分化、方法理解与课前准备。</p><small>02:18 · 成片</small></article><article class="video-card"><video controls preload="none" playsinline poster="assets/evidence/camp-grade8-b.jpg" src="assets/videos/李珍初二开营视频（含刘梦）.mp4" aria-label="初二开营视频，含刘梦"></video><h3>初二 · 刘梦版本</h3><p>从年级问题到教师信任与课程行动入口。</p><small>01:58 · 成片</small></article></div><p class="video-footnote">我的内容方法：先抓住家长关切，再把主讲方法、师资证据和行动入口排成一条决策路径，最后完成分镜、素材核对与版本交付。</p></div>
-      <div class="aigc-video-feature"><div class="aigc-video-copy"><span>ADDITIONAL FILM / 00:40</span><h3>从分镜到成片，<br>把产品卖点拍成可看见的证据。</h3><p><strong>用 AIGC 交付 40 秒竖屏成片。</strong>我把购买理由拆成镜头，用材质对比和使用场景呈现卖点。</p><a href="#gallery-storyboard">查看对应分镜原图 ↗</a></div><video controls preload="none" playsinline poster="assets/evidence/aigc-wipes-poster.jpg" src="assets/videos/aigc-wipes-commercial.mp4" aria-label="湿纸巾 AIGC 产品带货短视频"></video></div>
-<div class="shell"><details id="gallery-storyboard" class="evidence-drawer"><summary>查看 AIGC 广告分镜原稿</summary><div class="artifact-grid"><article class="artifact-card"><div><span>02 / AIGC 内容生产</span><h3>把创意拆成可执行的镜头</h3><p>故事版前半段：钩子、材质与功能证明。</p></div><button class="image-open" data-full="assets/evidence/portfolio-storyboard-a.png" aria-label="放大查看 AIGC 视频前半段分镜"><img src="assets/evidence/portfolio-storyboard-a.png" alt="AIGC 湿纸巾视频 0 至 20 秒分镜，包含镜头、口播、画面和生成要求" loading="lazy"><span class="expand-label">放大查看作品证据 ↗</span></button></article><article class="artifact-card"><div><span>03 / AIGC 内容生产</span><h3>从产品证明到购买理由</h3><p>故事版后半段：多场景使用与行动引导。</p></div><button class="image-open" data-full="assets/evidence/portfolio-storyboard-b.png" aria-label="放大查看 AIGC 视频后半段分镜"><img src="assets/evidence/portfolio-storyboard-b.png" alt="AIGC 湿纸巾视频后半段分镜，包含多场景使用和转化收口" loading="lazy"><span class="expand-label">放大查看作品证据 ↗</span></button></article></div></details></div></section>
-    <section id="litchi" class="litchi-section section-pad" data-evidence="strategy content" aria-labelledby="litchi-title"><div class="shell">
-      <div class="section-heading"><div><h3 id="litchi-title">樟海镇荔枝直播｜从供给走到成交</h3></div><p class="heading-aside">樟海镇荔枝电商直播项目｜项目主持。</p></div>
-      <p class="project-lede"><strong>零坑位费、纯 CPS 合作，达人合作 ROI 约 1:9。</strong>我推进产地走访、达人合作、直播执行与复盘，用糖度、包装和售后说明减少下单顾虑。</p>
-      <div class="litchi-metrics" aria-label="三场荔枝直播经营成果">
-        <div class="litchi-roi"><strong>1:9</strong><span>达人合作 ROI（纯佣口径）</span></div>
-        <div class="litchi-gmv"><strong><small>约</small> 10 万元</strong><span>成交额（GMV）</span></div>
-        <div><strong>1 万斤+</strong><span>作品集记录累计销量</span></div>
-        <div><strong>3 场</strong><span>抖音直播</span></div>
-      </div>
-      <p class="metric-note">按项目复盘口径，三场直播合计约 1,860 单，成交额约 9.9 万元。</p>
-      <figure class="litchi-chart">
-        <figcaption>分场成交额（万元）</figcaption>
-        <ol>
-          <li><span>第一场</span><span class="litchi-track" aria-hidden="true"><span style="--share:34.62%"></span></span><strong>1.8</strong></li>
-          <li><span>第二场</span><span class="litchi-track" aria-hidden="true"><span style="--share:55.77%"></span></span><strong>2.9</strong></li>
-          <li><span>第三场</span><span class="litchi-track" aria-hidden="true"><span style="--share:100%"></span></span><strong>5.2</strong></li>
-        </ol>
-      </figure>
-      <div class="commerce-route" aria-label="荔枝直播从供给到成交的路径"><div><b>01 / 供给</b><strong>实地走访</strong><span>种植户与商户调研</span></div><i>→</i><div><b>02 / 合作</b><strong>零坑位费 · 纯 CPS</strong><span>推进本地 KOC 合作</span></div><i>→</i><div><b>03 / 内容</b><strong>3 场直播</strong><span>现场展示与话术迭代</span></div><i>→</i><div class="commerce-result"><b>04 / 结果</b><strong>约 10 万元</strong><span>达人合作 ROI 约 1:9</span></div></div>
-      <div class="litchi-layout"><div class="litchi-evidence"><button class="image-open" data-full="assets/evidence/portfolio-litchi-clear.png" aria-label="放大查看荔枝直播项目成果图"><img src="assets/evidence/portfolio-litchi-clear.png" alt="荔枝助农直播项目成果图，包含三场直播与成交数据，以及调研、达人合作、内容设计和复盘" loading="lazy"><span>查看项目成果原图 ↗</span></button><p>图：直播结果与我负责的调研、KOC 推进、内容设计和转化复盘。</p></div><div class="litchi-actions"><article><b>01 / 找到交易障碍</b><h3>先弄清楚商品如何卖出去</h3><p>走访果农和本地商户，梳理定价、品质展示、运费、物流易损与售后问题。</p></article><article><b>02 / 设计合作与内容</b><h3>让达人、现场和商品讲同一件事</h3><p>推进本地 KOC 合作，安排果园实景、现摘展示、直播脚本与互动内容。</p></article><article><b>03 / 根据反馈调整</b><h3>把评论区疑问变成下一轮卖点</h3><p>围绕运费、坏果与品质提问，前置测糖、剥果、包装和赔付说明。</p></article><a href="#gallery-litchi">继续看直播 SOP 与执行物料 →</a></div></div>
-      <p class="litchi-transfer">可迁移的方法：先理解供给与用户疑虑，再设计渠道、内容与履约链路，让增长方案接受真实交易检验。</p>
-    <details id="gallery-litchi" class="evidence-drawer"><summary>查看荔枝直播作品原图与运营 SOP</summary><div class="artifact-grid"><article class="artifact-card"><div><span>04 / 乡村电商</span><h3>3 场直播，从调研走到成交</h3><p><strong>1:9 ROI，约 10 万元成交额。</strong>我负责走访调研、传播物料和直播执行。</p></div><button class="image-open" data-full="assets/evidence/portfolio-litchi-clear.png" aria-label="放大查看荔枝直播项目作品页"><img src="assets/evidence/portfolio-litchi-clear.png" alt="樟海镇荔枝直播项目作品页，展示直播海报、引流素材和项目结果" loading="lazy"><span class="expand-label">放大查看作品证据 ↗</span></button></article><article class="artifact-card"><div><span>05 / 项目流程</span><h3>把一次直播沉淀成可复用的 SOP</h3><p>将场控、脚本、排期与售后规则沉淀成 SOP，让下一场直播可以复用。</p></div><button class="image-open" data-full="assets/evidence/portfolio-live-sop.png" aria-label="放大查看荔枝直播 SOP 与复盘物料"><img src="assets/evidence/portfolio-live-sop.png" alt="荔枝直播 SOP、脚本、排期与复盘表作品页" loading="lazy"><span class="expand-label">放大查看作品证据 ↗</span></button></article></div></details></div></section>
-      <div class="shell newsletter-evidence" id="gallery" data-evidence="content">
-        <h3>学院新媒体｜495 篇推文，累计 38.8 万次浏览</h3>
-        <p>用栏目策划和选题排期建立稳定更新节奏，再用后台数据复盘内容表现。</p>
-        <details id="gallery-content" class="evidence-drawer"><summary>查看公众号后台与校园活动执行原图</summary><div class="artifact-grid"><article class="artifact-card artifact-wide"><div><span>01 / 学院新媒体</span><h3>495 篇推文，累计 38.8 万次浏览</h3><p>从栏目结构、选题排期到发布复盘，形成持续更新的内容运营节奏。</p></div><button class="image-open" data-full="assets/evidence/portfolio-wechat.png" aria-label="放大查看学院公众号运营作品页"><img src="assets/evidence/portfolio-wechat.png" alt="学院公众号运营作品页，显示 495 篇推文、387935 累计浏览和实际后台截图" loading="lazy"><span class="expand-label">放大查看作品证据 ↗</span></button></article><article id="gallery-event" class="artifact-card"><div><span>06 / 活动执行</span><h3>把活动创意落到人、物料与现场</h3><p>活动结果和执行文档。</p></div><button class="image-open" data-full="assets/evidence/portfolio-event.png" aria-label="放大查看校园活动执行作品页"><img src="assets/evidence/portfolio-event.png" alt="校园活动策划作品页，显示活动结果与实际执行文档" loading="lazy"><span class="expand-label">放大查看作品证据 ↗</span></button></article></div></details>
-      </div>
-    <section id="personal-creation" class="dance-section section-pad" data-evidence="content"><div class="shell"><div class="section-heading"><div><h3>个人短视频｜开场钩子与垂类传播</h3></div><p class="heading-aside">独立策划、拍摄、剪辑和发布，用平台播放与互动数据观察选题和开场的表现。</p></div>
-        <div class="social-grid"><article class="social-story"><div class="social-story-head"><div><span class="card-num">短视频作品 / HEEL 军团</span><h3>独立完成内容全流程。</h3></div><strong>78<small>万播放</small></strong></div><p class="social-role">策划 · 拍摄 · 剪辑 · 发布</p><button class="image-open social-shot" data-full="assets/evidence/dance-heel-new.jpg" aria-label="放大查看 HEEL 军团播放数据"><img src="assets/evidence/dance-heel-new.jpg" alt="HEEL 军团作品数据：78 万播放、1.9 万点赞、2016 条评论、2.1 万分享" loading="lazy"><span>作品数据原图 · 点击放大</span></button></article><article class="social-story"><div class="social-story-head"><div><span class="card-num">短视频作品 / RIVER 抽烟舞</span><h3>用内容检验垂类判断。</h3></div><strong>17.6<small>万播放</small></strong></div><p class="social-role">策划 · 拍摄 · 剪辑 · 发布</p><button class="image-open social-shot" data-full="assets/evidence/dance-river-new.jpg" aria-label="放大查看 RIVER 抽烟舞播放数据"><img src="assets/evidence/dance-river-new.jpg" alt="RIVER 抽烟舞作品数据：17.6 万播放、2356 点赞、111 条评论、449 次分享" loading="lazy"><span>作品数据原图 · 点击放大</span></button></article></div>
-</div></section>
-    </section>
-    <section id="research-chapter" class="chapter-section" aria-labelledby="research-chapter-title">
-      <div class="chapter-shell shell">
-        <h2 class="chapter-heading" id="research-chapter-title">商业分析与研究底座</h2>
-        <dl class="chapter-intro" aria-label="项目速览"><div><dt>背景</dt><dd>经营判断需要分清收入、渠道、用户和数据口径。</dd></div><div><dt>我的动作</dt><dd>拆财报和商业模式，用 SPSS、SQL 或英文资料验证问题。</dd></div><div><dt>结果</dt><dd>4 年全英文授课经历，附英文研究原稿与口语练习实录。</dd></div></dl>
-      </div>
-    <section id="research" class="research-section section-pad" data-evidence="strategy" aria-labelledby="research-title"><div class="shell">
-      <div class="section-heading"><div><h3 id="research-title">财报、定量研究与英文表达</h3></div><p class="heading-aside">四年全英文授课，曾在久谦咨询支持 9 类研究项目。</p></div>
-      <div class="research-signal"><a class="spoken-link" href="#english-speaking">看英语口语实录</a><span>财报与商业模式拆解</span><span>SPSS 统计分析</span><span>SQL 数据处理</span></div>
-      <article class="spoken-sample" id="english-speaking" aria-labelledby="spoken-title">
-        <div class="spoken-copy">
-          <h3 id="spoken-title">英语口语实录｜聊聊《Shameless》</h3>
-          <p id="spoken-description">雅思备考时，我每天按口语题目练习，并记录部分回答。这次我用约一分钟梳理思路，随后用英语即兴分享美剧《Shameless》的观后感。</p>
-          <p class="spoken-duration">练习实录 · 6 分 53 秒</p>
-        </div>
-        <video controls playsinline preload="none" width="540" height="960"
-          poster="assets/evidence/ielts-speaking-shameless.jpg"
-          aria-labelledby="spoken-title" aria-describedby="spoken-description">
-          <source src="assets/videos/ielts-speaking-shameless.mp4" type="video/mp4">
-          <a href="assets/videos/ielts-speaking-shameless.mp4">打开英语口语视频</a>
-        </video>
-      </article>
-      <details class="evidence-drawer"><summary>查看财报、英文写作与定量研究原稿</summary><div class="research-grid">
-        <article class="research-card"><div class="research-card-top"><span>01 / COMPANY ANALYSIS</span><h3>从财报数字，找到经营结构。</h3><p>三只松鼠与养元饮品：结合利润表、现金流、产品和渠道，写出有判断的商业分析稿。</p></div><div class="research-pair"><button class="image-open" data-full="assets/evidence/analysis-squirrels.png" aria-label="放大查看三只松鼠财报分析稿"><img src="assets/evidence/analysis-squirrels.png" alt="三只松鼠财报分析稿首页" loading="lazy"><small>三只松鼠 · 财报分析稿 ↗</small></button><button class="image-open" data-full="assets/evidence/analysis-yangyuan.png" aria-label="放大查看养元饮品分析稿"><img src="assets/evidence/analysis-yangyuan.png" alt="养元饮品分析稿首页" loading="lazy"><small>养元饮品 · 商业分析稿 ↗</small></button></div></article>
-        <article class="research-card"><div class="research-card-top"><span>02 / ENGLISH OUTPUT</span><h3>英文写作是实际交付能力。</h3><p>英文财务论文、管理学案例、市场营销方案与个人 blog，展示资料检索、论证和呈现。</p></div><div class="research-pair"><button class="image-open" data-full="assets/evidence/essay-monster.png" aria-label="放大查看 Monster 英文财务分析"><img src="assets/evidence/essay-monster.png" alt="Monster Beverage 英文财务分析，含现金流与融资结构图" loading="lazy"><small>Monster · Financial Analysis ↗</small></button><button class="image-open" data-full="assets/evidence/essay-blog.png" aria-label="放大查看英文管理学博客"><img src="assets/evidence/essay-blog.png" alt="全英文课程的管理学博客页面" loading="lazy"><small>English Blog · Leadership ↗</small></button></div></article>
-        <article class="research-card"><div class="research-card-top"><span>03 / RESEARCH METHODS</span><h3>把问题转成可验证的研究。</h3><p>微众银行数字金融研究与 GHRM 元分析：从研究边界、资料整理到模型与稳健性判断；具备 SPSS 和 SQL 数据分析能力。</p></div><div class="research-pair"><button class="image-open" data-full="assets/evidence/research-weizhong.png" aria-label="放大查看微众银行研究页"><img src="assets/evidence/research-weizhong.png" alt="微众银行数字金融研究页" loading="lazy"><small>微众银行 · 数字金融团队研究 ↗</small></button><button class="image-open" data-full="assets/evidence/research-meta.png" aria-label="放大查看元分析检验页"><img src="assets/evidence/research-meta.png" alt="绿色人力资源管理与员工绿色行为元分析的统计检验页" loading="lazy"><small>Meta Analysis · 研究方法 ↗</small></button></div></article>
-      </div></details>
-    <details class="evidence-drawer"><summary>查看市场分析与营销方案原稿</summary><div class="artifact-grid"><article class="artifact-card"><div><span>07 / 市场分析</span><h3>把市场判断整理成一页营销方案</h3><p>STP、4P 与预算的可视化表达。</p></div><button class="image-open" data-full="assets/evidence/portfolio-marketing.png" aria-label="放大查看 Tsingtao Singapore 营销海报"><img src="assets/evidence/portfolio-marketing.png" alt="Tsingtao Singapore Marketing Poster 作品页" loading="lazy"><span class="expand-label">放大查看作品证据 ↗</span></button></article></div></details></div></section>
-    </section>
-    <section id="contact-chapter" class="chapter-section" aria-labelledby="contact-chapter-title">
-      <div class="chapter-shell shell">
-        <h2 class="chapter-heading" id="contact-chapter-title">联系与到岗</h2>
-        <dl class="chapter-intro" aria-label="项目速览"><div><dt>背景</dt><dd>AI 产品运营、B 端产品运营、商业化策略与增长实习。</dd></div><div><dt>我的动作</dt><dd>可用手机号或邮箱联系，代表项目支持直接跳转。</dd></div><div><dt>结果</dt><dd>可立即到岗 · 每周 5 天 · 可实习 6 个月及以上。</dd></div></dl>
-      </div>
-    <section id="contact" class="contact-section section-pad" aria-labelledby="contact-title"><div class="shell contact-inner"><div><h3 id="contact-title">陈佳茜</h3><p>兰州大学（985） · 工商管理硕士 · 2028 届</p><ul class="contact-availability" aria-label="实习到岗条件">
-  <li>可立即到岗</li><li>每周 5 天</li><li>可实习 6 个月及以上</li>
-</ul>
-<div class="email-list">
-  <div class="email-row contact-channel"><div><span>手机</span><a href="tel:+8613778815283">13778815283</a></div><button type="button" class="phone-copy" data-copy="13778815283" aria-label="复制手机号">复制手机号</button></div><div class="email-row"><div><span>常用邮箱</span><a href="mailto:chenjiaxi202409@163.com">chenjiaxi202409@163.com</a></div><button type="button" class="copy-email" data-copy="chenjiaxi202409@163.com" aria-label="复制常用邮箱">复制邮箱</button></div><div class="email-row"><div><span>备用邮箱</span><a href="mailto:Jiaxichen12@outlook.com">Jiaxichen12@outlook.com</a></div><button type="button" class="copy-email" data-copy="Jiaxichen12@outlook.com" aria-label="复制备用邮箱">复制邮箱</button></div></div><div class="contact-links"><a href="#case-chapter">看代表诊断案例</a><a href="#work-chapter">看 AI 工具</a></div></div></div></section>
-    </section>
-    <a class="back-to-top" href="#top" aria-label="回到页面顶部">↑<span>顶部</span></a>
-    <dialog id="image-dialog" aria-label="成果原图"><div class="dialog-controls"><button type="button" class="dialog-zoom" aria-pressed="false">放大阅读 +</button><button type="button" class="dialog-close" aria-label="关闭原图">关闭 ×</button></div><img alt=""><p></p></dialog>
-
+    <section id="roles" class="wrap zone"></section>
+    <section id="experience" class="wrap zone"></section>
+    <section id="ai-lab" class="wrap zone"></section>
+    <section id="business-lab" class="wrap zone"></section>
+    <section id="markets" class="wrap zone"></section>
+    <section id="graph" class="wrap zone"></section>
+    <section id="projects" class="wrap zone"></section>
+    <section id="recruiter" class="wrap zone"></section>
+    <section id="contact" class="wrap zone"></section>
   </main>
-  <footer class="footer shell"><span>© 2026 陈佳茜 · Personal Profile</span></footer>
-  <script src="app-v15.js"></script>
-  <script src="portfolio-navigation.js" defer></script>
+  <footer class="wrap site-footer"><a href="#home">Chen Jiaxi · Career Workspace</a><span id="footer-mode">公开作品 · 互动演示</span></footer>
+  <button id="ask-toggle" class="ask-trigger primary" type="button" aria-haspopup="dialog">Ask Jiaxi</button>
+  <dialog id="inspector" class="inspector" aria-labelledby="panel-title">
+    <div class="panel-head"><span id="panel-label" class="eyebrow">CAREER WORKSPACE</span><button type="button" class="quiet" data-close-dialog aria-label="Close">×</button></div>
+    <div id="panel-body"></div>
+  </dialog>
+  <dialog id="palette" class="palette" aria-labelledby="palette-title">
+    <div class="panel-head"><h2 id="palette-title">快速搜索</h2><button type="button" class="quiet" data-close-dialog aria-label="Close">×</button></div>
+    <label class="search-input"><span class="sr-only">搜索项目、岗位、经历</span><input id="palette-query" type="search" placeholder="搜索项目、岗位、经历" maxlength="180"></label>
+    <div id="palette-results"></div>
+  </dialog>
+  <noscript><div class="wrap fallback">此工作区的可操作演示需要 JavaScript。<a href="mailto:chenjiaxi202409@163.com">联系陈佳茜</a></div></noscript>
 </body>
 </html>
-
-
