@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="陈佳茜作品集中的项目演示。">
+  <meta name="theme-color" content="#fcfbf8">
+  <title>项目演示 | 陈佳茜</title>
+  <link rel="stylesheet" href="editorial.css">
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="business.css">
+  <style>
+    .demo-page { padding-block: clamp(1.75rem, 5vw, 3.2rem); }
+    .demo-heading { margin-bottom: 1.5rem; }
+    .demo-heading h1 { font-size: clamp(1.75rem, 4vw, 2.75rem); }
+    .demo-heading p { margin-top: .5rem; color: var(--muted); }
+    .demo-fallback { display: grid; gap: .5rem; max-width: 35rem; padding: 1rem; border: 1px solid var(--line); }
+    .demo-page .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    #demo-root { min-width: 0; }
+    #demo-root .product-lab {
+      --lab-blue: var(--accent-dark);
+      --lab-muted: var(--muted);
+      --lab-border: var(--line);
+    }
+    #demo-root .biz-view {
+      --lab-accent: var(--accent-dark);
+      --lab-accent-bg: var(--wash);
+      --lab-action: var(--accent-dark);
+    }
+  </style>
+  <script type="module" src="demo.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#demo-main" id="demo-skip">跳到正文</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <a class="brand" href="./" id="demo-home" aria-label="陈佳茜 首页">
+        <span class="brand-mark" aria-hidden="true">CJ</span>
+        <span>Chen Jiaxi</span>
+      </a>
+      <nav aria-label="演示导航" id="demo-nav">
+        <a href="./#netease" id="demo-return">返回案例</a>
+        <a href="demo.html?lang=en" hreflang="en" id="demo-language">EN</a>
+      </nav>
+    </div>
+  </header>
+  <main class="shell demo-page" id="demo-main" tabindex="-1">
+    <header class="demo-heading">
+      <h1 id="demo-title">项目演示</h1>
+      <p id="demo-intro">这项演示使用模拟数据，可在浏览器中操作。</p>
+    </header>
+    <div id="demo-fallback" class="demo-fallback" role="status">
+      <p id="demo-fallback-copy">如果演示未加载，仍可阅读原案例。</p>
+      <a href="./#netease" id="demo-fallback-link">返回案例</a>
+    </div>
+    <div id="demo-root"></div>
+  </main>
+  <footer class="footer shell">
+    <span id="demo-footer">陈佳茜 · 项目演示</span>
+    <a href="./#netease" id="demo-footer-link">返回案例</a>
+  </footer>
+</body>
+</html>
