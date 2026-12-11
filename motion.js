@@ -15,6 +15,7 @@ if(gsap&&ScrollTrigger){
   const host=$('.artifact-space'),stage=$('.stage'),chapter=$('.chapter-copy');
   const gallery=createGallery(host,()=>{mm.revert();document.documentElement.dataset.motion='static'});
   if(!gallery)return; // No graphics context: keep the complete semantic reading order.
+  chapter.removeAttribute('id');$('.net-anchor').id='netease';
   document.body.classList.add('motion-ready');
   const beats=all('.beat'),layers=all('.rule-layers span'),hero=all('.hero-copy,.hero-foot'),display=$('.display-line'),mask=$('.lav-mask');
   let ratio=1;
@@ -35,7 +36,7 @@ if(gsap&&ScrollTrigger){
   }
   measure();render(0);
   const trigger=ScrollTrigger.create({trigger:'.journey',start:()=> 'top '+$('.mast').offsetHeight+'px',end:'bottom bottom',onRefresh:s=>{measure();render(s.progress)},onUpdate:s=>render(s.progress)});
-  return ()=>{trigger.kill();gallery.destroy();document.body.classList.remove('motion-ready');
+  return ()=>{trigger.kill();gallery.destroy();$('.net-anchor').removeAttribute('id');chapter.id='netease';document.body.classList.remove('motion-ready');
    [...beats,...layers,...hero,display,chapter,mask].forEach(el=>{el.removeAttribute('style');el.inert=false});};
  });
  mm.add('(prefers-reduced-motion: no-preference)',()=>{
@@ -46,6 +47,22 @@ if(gsap&&ScrollTrigger){
   follow('.film-sequence',{xPercent:desktop?-12:-5},{xPercent:0},'.cinema');
   follow('.cinema video',{clipPath:'inset(16% 10% round 3px)',scale:.89},{clipPath:'inset(0% 0% round 0px)',scale:1},'.cinema');
   all('.market-note>img,.market-type').forEach((el,i)=>follow(el,{rotation:i===1?-4:2.5,xPercent:i===1?-3:2},{rotation:0,xPercent:0},'.perspectives .rail'));
+  if(desktop){
+   const cinema=$('.cinema'),strip=$('.film-sequence'),source=strip.lastElementChild,player=cinema.querySelector('video');
+   const frame=source.cloneNode();frame.className='film-transfer';frame.alt='';frame.setAttribute('aria-hidden','true');cinema.append(frame);
+   function align(progress){
+    const a=source.getBoundingClientRect(),b=player.getBoundingClientRect(),c=cinema.getBoundingClientRect();
+    const k=smooth(.08,.84,progress),inMotion=k>0&&k<1&&player.paused&&player.currentTime===0;
+    frame.hidden=!inMotion;source.style.visibility=inMotion?'hidden':'';
+    if(!inMotion)return;
+    frame.style.width=(a.width+(b.width-a.width)*k)+'px';frame.style.height=(a.height+(b.height-a.height)*k)+'px';
+    frame.style.transform='translate3d('+(a.left-c.left+(b.left-a.left)*k)+'px,'+(a.top-c.top+(b.top-a.top)*k)+'px,0)';
+   }
+   const reel=ScrollTrigger.create({trigger:cinema,start:'top 86%',end:'center 36%',onUpdate:s=>align(s.progress),onRefresh:s=>align(s.progress)});
+   const play=()=>align(reel.progress);player.addEventListener('play',play);player.addEventListener('pause',play);
+   follow('.contact .wrap',{y:35},{y:0},'.contact');
+   return ()=>{player.removeEventListener('play',play);player.removeEventListener('pause',play);frame.remove();source.style.visibility=''};
+  }
   if(!desktop)follow('.planes',{rotationY:-5,xPercent:-1.5},{rotationY:5,xPercent:1.5},'.artifact-space');
  });
  document.fonts?.ready.then(()=>ScrollTrigger.refresh());
