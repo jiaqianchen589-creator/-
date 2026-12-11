@@ -15,37 +15,6 @@
     }
   }
 
-  function mountProjectFilters() {
-    const filters = document.getElementById("project-filters");
-    const count = document.getElementById("project-count");
-    const entries = [...document.querySelectorAll(".project-entry[data-tags]")];
-    if (!filters || !entries.length) return;
-    const buttons = [...filters.querySelectorAll("button[data-filter]")];
-    if (!buttons.length) return;
-
-    function select(tag) {
-      const visible = entries.filter((entry) => {
-        const matches = tag === "all" || entry.dataset.tags.trim().split(/\s+/).includes(tag);
-        entry.hidden = !matches;
-        return matches;
-      }).length;
-      labelButtons(buttons, "filter", tag);
-      if (count) count.textContent = t(`显示 ${visible} 个项目`, `${visible} ${visible === 1 ? "project" : "projects"} shown`);
-    }
-
-    if (count) count.setAttribute("aria-live", "polite");
-    buttons.forEach((button) => button.addEventListener("click", () => select(button.dataset.filter)));
-    window.addEventListener("hashchange", () => {
-      const target = entries.find((entry) => `#${entry.id}` === window.location.hash);
-      if (target?.hidden) {
-        select("all");
-        target.scrollIntoView();
-      }
-    });
-    select("all");
-    filters.hidden = false;
-  }
-
   function mountEvidenceDialog() {
     const dialog = document.getElementById("evidence-dialog");
     const title = document.getElementById("dialog-title");
@@ -273,7 +242,6 @@
     }
   }
 
-  mountProjectFilters();
   mountEvidenceDialog();
   mountWalkthrough();
   mountChannelExample();
