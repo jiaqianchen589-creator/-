@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jiaqianchen589-creator.github.io/-/sitemap.xml
