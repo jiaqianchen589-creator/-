@@ -204,41 +204,27 @@
   }
 
   function mountChannelExample() {
-    const sales = 1000;
-    const scenarios = {
-      a: { fixed: 150, rate: .1 },
-      b: { fixed: 0, rate: .18 },
-    };
-    const costOf = ({ fixed, rate }) => fixed + Math.round(sales * rate);
-    for (const example of document.querySelectorAll("[data-channel-comparison]")) {
-      const controls = example.querySelector("[data-channel-controls]");
-      const output = example.querySelector("[data-channel-output]");
-      const buttons = [...example.querySelectorAll("button[data-channel-mode]")];
-      if (!output || !buttons.length) continue;
-      output.setAttribute("aria-live", "polite");
-
-      function show(mode) {
-        const scenario = scenarios[mode];
-        if (!scenario) return;
-        const view = node("div", "", "editorial-example");
-        view.append(node("p", t("算例 · 模拟数据", "Worked example · mock data"), "editorial-example-note"));
+    for (const example of document.querySelectorAll('[data-channel-comparison]')) {
+      const controls = example.querySelector('[data-channel-controls]');
+      const slider = controls.querySelector('input');
+      const output = example.querySelector('[data-channel-output]');
+      function update() {
+        const g = Math.max(0, slider.valueAsNumber || 0);
+        const oldFee = 1500 + .15*g;
+        const tiered = .1*Math.min(g,30000)+.12*Math.max(0,g-30000);
+        const delta = oldFee - tiered;
+        controls.querySelector('output').value = yuan.format(g);
+        const view = node('div','','editorial-example');
         addMetrics(view, [
-          [t("固定费用", "Fixed fee"), yuan.format(scenario.fixed)],
-          [t("分佣比例", "Commission rate"), percent.format(scenario.rate)],
-          [t("合作费用", "Total creator fee"), yuan.format(costOf(scenario))],
+          [t('原合作费','Original fee'),yuan.format(oldFee)],
+          [t('阶梯合作费','Tiered fee'),yuan.format(tiered)],
+          [t('模拟节省','Estimated saving'),yuan.format(delta)+' · '+(100*delta/oldFee).toFixed(1)+'%']
         ]);
-        const difference = yuan.format(costOf(scenarios.a) - costOf(scenarios.b));
-        view.append(node("p", t(
-          `按此示例的成交额，纯佣合作费用低 ${difference}。成交额变化时，差额也会变化。`,
-          `At this sales volume, commission-only costs ${difference} less. The difference changes with sales.`,
-        )));
-        labelButtons(buttons, "channelMode", mode);
         output.replaceChildren(view);
       }
-
-      buttons.forEach((button) => button.addEventListener("click", () => show(button.dataset.channelMode)));
-      show("a");
-      if (controls) controls.hidden = false;
+      controls.hidden=false;
+      slider.addEventListener('input',update);
+      update();
     }
   }
 

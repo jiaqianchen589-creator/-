@@ -15,7 +15,7 @@ function applyFilter(){
  all('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.filter===category));
 }
 filters.hidden=false;search.addEventListener('input',applyFilter);applyFilter();
-all('[data-filter]').forEach(b=>b.onclick=()=>{category=b.dataset.filter;applyFilter()});
+all('[data-filter]').forEach(b=>b.onclick=()=>{category=b.dataset.filter;history.replaceState({...history.state,category},'',location.href);applyFilter()});
 const sessionButtons=all('[data-session]');
 function setSession(index){
  sessionButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)));
@@ -29,15 +29,16 @@ const modes=all('[data-mode]'),stages=all('[data-creative]');
 function setMode(index){
  modes.forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)));
  stages.forEach((el,i)=>{el.hidden=index!==i;if(el.hidden)el.querySelector('video')?.pause()});
- one('.reel').style.rotate=(index-1)*2+'deg';
+ one('.reel').style.rotate=(index-1)*2+'deg';one('.reel').dataset.mode=index;
 }
 one('.creative-controls').hidden=false;modes.forEach((b,i)=>b.onclick=()=>setMode(i));setMode(0);
 new IntersectionObserver(([v])=>{if(!v.isIntersecting)one('.reel video').pause()}).observe(one('.reel'));
 const list=all('.drawer'),background=all('body>main,.folio-nav,.bookmark'),focusable='a[href],button:not([disabled]),input,summary,video[controls],[tabindex="0"]';
 let current=null,opener=null;
 function showFromHash(){
- const dest=document.getElementById(decodeURIComponent(location.hash.slice(1)));
+ const dest=document.getElementById(location.hash.slice(1));
  const panel=dest?.classList.contains('drawer')?dest:null;
+ if(panel?.id==='archive'&&history.state?.category){category=history.state.category;applyFilter()}
  const previous=current;current=panel;
  for(const d of list){d.classList.toggle('is-open',d===panel);d.inert=d!==panel;if(d!==panel)d.querySelectorAll('video').forEach(v=>v.pause())}
  for(const el of background)el.inert=Boolean(panel);
@@ -47,7 +48,7 @@ function showFromHash(){
 }
 function close(){
  if(history.state?.bookPanel){history.back();return}
- const target=current?.querySelector('[data-close]')?.hash||'#work';history.replaceState(null,'',target);showFromHash();document.querySelector(target)?.scrollIntoView();
+ const target=current?.querySelector('[data-close]')?.hash||'#work';history.replaceState(null,'',target);showFromHash();document.querySelector(target)?.scrollIntoView();document.dispatchEvent(new CustomEvent('portfolio:go',{detail:target.slice(1)}));
 }
 document.addEventListener('click',e=>{
  const a=e.target.closest('a[href^="#"]');if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
@@ -57,7 +58,7 @@ document.addEventListener('click',e=>{
  e.preventDefault();
  if(!current)opener=a;
  else history.replaceState({...history.state,panelScroll:current.scrollTop},'',location.href);
- if(location.hash!==a.hash)history.pushState({bookPanel:true},'',a.hash);
+ if(location.hash!==a.hash)history.pushState({bookPanel:true,category},'',a.hash);
  showFromHash();
 });
 addEventListener('popstate',showFromHash);addEventListener('hashchange',showFromHash);showFromHash();
@@ -71,7 +72,7 @@ document.addEventListener('keydown',e=>{
   else if(!e.shiftKey&&document.activeElement===usable.at(-1)){e.preventDefault();usable[0].focus()}
  }
 });
-one('.language-link').addEventListener('click',e=>{const ch=one('.scene[aria-current="location"]');e.currentTarget.hash=location.hash||('#'+(ch?.id||'home'))});
+one('.language-link').addEventListener('click',e=>{const ch=one('.scene[aria-current="location"]');e.currentTarget.hash=current?location.hash:!one('#about').inert&&ch?.id==='work'?'#about':'#'+(ch?.id||'home')});
 const clip=one('[data-copy]');clip.hidden=false;clip.onclick=async()=>{
  const out=one('#copy-result');
  try{await navigator.clipboard.writeText(clip.dataset.copy);out.textContent=tr('已复制','Copied')}

@@ -8,10 +8,10 @@ function buttons(selector,update,initial=0){
  items.forEach((button,i)=>button.addEventListener('click',()=>set(i)));if(items.length)set(initial);
 }
 buttons('[data-chart]',index=>{
- const values=index?[110,145,90]:[50,30,20],max=Math.max(...values);
+ const values=index?[125,168,95]:[54,16,30],max=Math.max(...values);
  const output=one('.chart-output');output.replaceChildren();
  values.forEach((v,i)=>{const row=document.createElement('div'),bar=document.createElement('i'),value=document.createElement('b');bar.style.setProperty('--val',(v/max*100)+'%');value.textContent=index?'¥'+v:v+'%';row.append('ABC'[i],bar,value);output.append(row)});
- const insight=document.createElement('p');insight.textContent=index?t('B 渠道人均价值最高，可进一步核查获客成本。','Channel B has the highest value per customer. Check its acquisition costs next.'):t('A 渠道贡献一半订单，先核查它的承接能力。','Channel A accounts for half the orders. Check its capacity first.');output.append(insight);
+ const insight=document.createElement('p');insight.textContent=index?t('B 渠道人均价值最高，可进一步核查获客成本。','Channel B has the highest value per customer. Check its acquisition costs next.'):t('A 渠道贡献54%的订单，先核查它的承接能力。','Channel A accounts for 54% of orders. Check its capacity first.');output.append(insight);
 });
 const reviews=[
  [t('“已经有类似产品，预算要留给下个月。”','“We already own something similar and need our budget for next month.”'),t('预算安排','Budget timing'),t('核实是否还有购买需求，再约定跟进时间。','Confirm that the need still exists, then agree a follow-up date.')],
