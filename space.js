@@ -11,8 +11,8 @@ void main() {
  gl_Position=vec4(pos*vec2(2.,-2.)/viewport,clamp(-z/(viewport.y*1.5),-.98,.98)*w,w);
  uv=(a+1.)*.5;
 }`;
-const frag = `precision mediump float; varying vec2 uv; uniform sampler2D art; uniform float alpha;
-void main(){vec4 pixel=texture2D(art,uv);gl_FragColor=vec4(pixel.rgb,alpha);}`;
+const frag = `precision mediump float; varying vec2 uv; uniform sampler2D art; uniform float alpha, light, reverse;
+void main(){vec4 pixel=texture2D(art,uv);vec3 stock=mix(vec3(.83,.57,.64),vec3(.3,.21,.32),smoothstep(.46,.49,fract(uv.x*3.+uv.y*1.5))); gl_FragColor=vec4(mix(pixel.rgb,stock,reverse)*light,alpha);}`;
 const ease=(a,b,x)=>{let n=Math.min(1,Math.max(0,(x-a)/(b-a)));return n*n*(3-2*n)};
 const mix=(a,b,f)=>a+(b-a)*f;
 export function createGallery(host,onLoss){
@@ -28,7 +28,7 @@ export function createGallery(host,onLoss){
  }
  gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))return null;
  gl.useProgram(program);const locations={};
- for(const key of ['viewport','size','center','pose','alpha'])locations[key]=gl.getUniformLocation(program,key);
+ for(const key of ['viewport','size','center','pose','alpha','light','reverse'])locations[key]=gl.getUniformLocation(program,key);
  const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);
  gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
  const a=gl.getAttribLocation(program,'a');gl.vertexAttribPointer(a,2,gl.FLOAT,false,0,0);gl.enableVertexAttribArray(a);
@@ -46,7 +46,7 @@ export function createGallery(host,onLoss){
    const depth=Math.cos(theta),side=Math.sin(theta);
    const breadth=w*(main?.39:(layer.ratio<.9?.115:.24));
    let px=side*w*.37,py=(.105*Math.sin(2*theta)-.135*depth+.12*side)*h;
-   let z=depth*h*.27,ry=orientation[i]+side*.36,rz=side*.075;
+   let z=depth*h*.27,ry=main?(-.24+.35*side):(orientation[i]+theta*.94),rz=side*.075;
    if(main){
     px=mix(px,w*(-.012+.07*peel+.04*end),focus);py=mix(py,h*(.012+.11*peel+.04*end),focus);
     z=mix(z,0,focus);ry=mix(ry,-.28*peel,focus);rz=mix(rz,.035*peel,focus);
@@ -57,6 +57,7 @@ export function createGallery(host,onLoss){
    const width=main?mix(breadth,w*(.83-.12*peel-.17*end),focus):breadth;
    const height=Math.min(width/layer.ratio,h*(main?.84:.68));
    gl.uniform2f(locations.size,height*layer.ratio,height);gl.uniform2f(locations.center,px,py);gl.uniform3f(locations.pose,z,ry,rz);
+   gl.uniform1f(locations.light,main?1:.7+.26*(depth*.5+.5));gl.uniform1f(locations.reverse,Math.cos(ry)<0?1:0);
    gl.uniform1f(locations.alpha,alpha);gl.bindTexture(gl.TEXTURE_2D,layer.tex);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
   }
  }

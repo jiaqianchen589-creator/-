@@ -20,34 +20,3 @@ const reviews=[
 ];
 buttons('[data-quote]',i=>{const [quote,category,action]=reviews[i],out=one('.quote-output');out.replaceChildren();
  for(const [tag,text] of [['blockquote',quote],['strong',t('初筛 · ','Initial classification · ')+category],['p',t('人工核实与行动 · ','Human review and action · ')+action]]){const child=document.createElement(tag);child.textContent=text;out.append(child)}});
-buttons('[data-gmv]',i=>{one('#gmv-output').textContent=t('第 '+(i+1)+' 场成交 '+[1.8,2.9,5.2][i]+' 万元，累计 '+[1.8,4.7,9.9][i]+' 万元。','Session '+(i+1)+' GMV: CNY '+[18,29,52][i]+'k. Cumulative: CNY '+[18,47,99][i]+'k.')});
-for(const shell of list('.rail-shell')){
- const rail=shell.querySelector('.rail'),controls=shell.querySelector('.rail-controls'),buttons=[...controls.querySelectorAll('button')];
- const update=()=>{controls.hidden=rail.scrollWidth<=rail.clientWidth+4;buttons[0].disabled=rail.scrollLeft<2;buttons[1].disabled=rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-2};
- buttons.forEach(btn=>btn.onclick=()=>rail.scrollBy({left:Number(btn.dataset.slide)*(rail.children[1].offsetLeft-rail.children[0].offsetLeft),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}));rail.addEventListener('scroll',update,{passive:true});new ResizeObserver(update).observe(rail);update();
-}
-const filters=one('#project-filters'),input=filters.querySelector('input'),more=one('#all-work'),entries=list('.project-entry');
-let tag='all',expanded=false;
-function filter(){
- const q=input.value.trim().toLocaleLowerCase();const matches=entries.filter(e=>(tag==='all'||e.dataset.tags.split(' ').includes(tag))&&e.textContent.toLocaleLowerCase().includes(q));
- const limit=expanded||tag!=='all'||q?matches.length:6;entries.forEach(e=>{e.hidden=!matches.slice(0,limit).includes(e)});
- one('#project-count').textContent=t('共 '+matches.length+' 项',matches.length+' projects');more.hidden=matches.length<=limit;
- list('[data-filter]').forEach(btn=>btn.setAttribute('aria-pressed',String(btn.dataset.filter===tag)));window.ScrollTrigger?.refresh();
-}
-list('[data-filter]').forEach(btn=>btn.onclick=()=>{tag=btn.dataset.filter;expanded=false;filter()});input.oninput=filter;more.onclick=()=>{expanded=true;filter()};filters.hidden=false;filter();
-function reveal(){
- const target=document.getElementById(location.hash.slice(1));if(!target)return;
- if(target.classList.contains('project-entry')&&target.hidden){tag='all';input.value='';expanded=true;filter();target.scrollIntoView()}
- if(target.matches('details'))target.open=true;
- if(target.id==='netease'&&!document.body.classList.contains('motion-ready'))one('.chapter-copy').scrollIntoView();
-}
-addEventListener('hashchange',reveal);addEventListener('load',reveal);
-one('.language-link').addEventListener('click',e=>{e.currentTarget.hash=location.hash});
-const clip=one('[data-copy]');clip.hidden=false;clip.onclick=async()=>{
- const out=one('#copy-result');try{await navigator.clipboard.writeText(clip.dataset.copy);out.textContent=t('邮箱已复制','Email copied')}
- catch{const range=document.createRange();range.selectNodeContents(one('.contact a[href^="mailto:"]:not(.contact-methods a)'));const sel=getSelection();sel.removeAllRanges();sel.addRange(range);out.textContent=t('邮箱已选中，可复制','Email selected for copying')}
-};
-const nav=list('.mast nav a,.mast .contact-pill');const observer=new IntersectionObserver(observations=>{
- for(const v of observations)if(v.isIntersecting){nav.forEach(a=>a.hash==='#'+v.target.id?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))}
-},{rootMargin:'-15% 0px -52% 0px'});list('section[id],.journey').forEach(el=>observer.observe(el));
-
