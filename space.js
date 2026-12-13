@@ -9,9 +9,9 @@ export function createGallery(host){
    const a=(layer?(i-8)/4+.08:i/8)*tau+turn;
    const spread=1-fold;
    const depth=Math.cos(a);
-   const x=Math.sin(a)*(mobile?.34:.218)*w;
+   const x=Math.sin(a)*(mobile?.34:.274)*w;
    const z=depth*h*.16;
-   const y=h*((mobile?.579:.50)+.094*depth+.062*Math.sin(a*2+.4)+(layer?(mobile?.095:.132):0));
+   const y=h*((mobile?.579:.555)+.094*depth+.062*Math.sin(a*2+.4)+(layer?(mobile?.095:.10):0));
    const px=(x+bearing*h*.03)*spread;
    const py=(y-h*.5)*spread;
    const deg=a*180/Math.PI-(i>4&&i<8||i>9?360:0);

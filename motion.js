@@ -61,10 +61,14 @@ function bookFrame(now){
  identity.querySelector('p').style.opacity=base.style.opacity=ease(time,1.08,1.42);
  if(time>1.43)endBook();
 }
-function measure(){
+function measure(preserve=false){
+ const oldIndex=preserve&&enabled&&starts.length?Math.max(0,starts.findLastIndex(s=>scrollY>=s)):-1;
+ const oldPhase=oldIndex>=0?(scrollY-starts[oldIndex])/lengths[oldIndex]:0;
  w=innerWidth;h=innerHeight;compact=w/h<=1.1||w<=800;
  fit();
- const should=!reduced.matches&&h>=620&&w>=350;
+ // Window height is a layout constraint, not an animation capability.
+ // The old 620px gate silently disabled desktop motion at common DPI / window sizes.
+ const should=!reduced.matches;
  if(enabled!==should||!starts.length){
   enabled=should;
   root.classList.toggle('enhanced',enabled);
@@ -83,6 +87,7 @@ function measure(){
  lengths=[1.25*h,1.44*h,2.07*h,pages[3].offsetHeight,1.27*h,1.48*h,1.28*h,1.85*h,.59*h].map(Math.round);
  let acc=0;
  starts=lengths.map((len,i)=>{const y=acc;acc+=len;chapters[i].style.height=(len+(i===8?h:0))+'px';return y});
+ if(oldIndex>=0)scrollTo(0,starts[oldIndex]+lengths[oldIndex]*oldPhase);
  inkShape=Array.from({length:151},(_,k)=>{
   const a=k/151*Math.PI*2,r=1+.117*Math.sin(4*a+.7)+.074*Math.sin(9*a)+.038*Math.cos(25*a)+.017*Math.cos(69*a);
   return [r*Math.cos(a),r*Math.sin(a)];
@@ -141,7 +146,11 @@ function render(now){
  setVisible(space,c<.34);
  if(c<.34){
   const fold=ease(a,.31,.945),land=ease(b,.01,.44),trigger=ease(b,.68,.89),dock=ease(c,-.08,.32);
-  if(!ready&&a<.24&&!space.matches(':focus-within,:hover'))turn=(turn+dt*.186*(1-ease(a,.08,.24)))%(Math.PI*2);
+  if(!ready&&a<.24){
+   const rate=compact?.186:Math.PI*2/26;
+   const interaction=space.matches(':focus-within')?0:space.matches(':hover')?.25:1;
+   turn=(turn+dt*rate*interaction*(1-ease(a,.08,.24)))%(Math.PI*2);
+  }
   // Resolve all planes into the same order before handing the lead to the phone.
   gallery.set((turn>Math.PI?turn-Math.PI*2:turn)*(1-ease(a,.32,.82)),fold,angle,180*(ease(b,.79,.995)-ease(c,.08,.3)));
   const left=(compact?0:-.201*w)*land*(1-trigger),down=compact?-.12*h:.11*h;
@@ -239,13 +248,13 @@ function render(now){
 function request(){if(!raf)raf=requestAnimationFrame(render)}
 prepare();
 measure();
-document.fonts.ready.then(()=>{fit();request()});
+document.fonts.ready.then(()=>measure(true));
 const navigate=()=>{if(location.hash)go(location.hash.slice(1))};
 navigate();
 addEventListener('pageshow',e=>{measure();if(!e.persisted&&location.hash)requestAnimationFrame(navigate)});
 addEventListener('popstate',request);
 addEventListener('scroll',request,{passive:true});
-addEventListener('resize',measure);
+addEventListener('resize',()=>measure(true));
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){aim=e.clientX/innerWidth*2-1;request()}},{passive:true});
 document.addEventListener('visibilitychange',request);
 document.addEventListener('click',e=>{
