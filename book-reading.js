@@ -31,7 +31,7 @@ const modes=all('[data-mode]'),stages=all('[data-creative]');
 function setMode(index){
  modes.forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)));
  stages.forEach((el,i)=>{el.hidden=index!==i;if(el.hidden)el.querySelector('video')?.pause()});
- one('.reel').style.rotate=(index-1)*2+'deg';one('.reel').dataset.mode=index;one('.creative-page').dataset.mode=index;if(index!==2)player.pause();
+ one('.reel').style.rotate=(index-1)*2+'deg';one('.reel').dataset.mode=index;one('.creative-page').dataset.mode=index;if(index!==2)player.pause();else player.fit();
 }
 one('.creative-controls').hidden=false;modes.forEach((b,i)=>b.onclick=()=>setMode(i));setMode(0);
 

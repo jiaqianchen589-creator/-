@@ -43,15 +43,27 @@
  .creative-page .creative-result b{font-size:clamp(22px,2.4vw,42px)}
 }
 @media(max-width:800px),(max-aspect-ratio:11/10){
- .film-player[data-creative]{height:min(52svh,128vw);top:48%;border-radius:9px}
+ .film-player[data-creative]{height:var(--film-height,min(52svh,128vw));top:var(--film-center,48%);border-radius:9px}
  .film-screen,.film-screen video,.film-screen .film-poster{border-radius:7px}
- .creative-page[data-mode="2"] .reel{height:min(52svh,128vw);top:48%}
- .creative-page[data-mode="2"] .creative-stage h2 span+span{opacity:1;top:18%;font-size:9vw;left:36%;right:3%;white-space:normal;line-height:.98;text-align:right}
- .creative-page[data-mode="2"] .creative-stage h2 span:first-child{bottom:auto;top:18%;right:auto;left:3%;font-size:11vw}
+ .creative-page[data-mode="2"] .reel{height:var(--film-height,min(52svh,128vw));top:var(--film-center,48%)}
+ .creative-page[data-mode="2"] .creative-stage h2 span+span{opacity:1;top:var(--film-title,18%);bottom:auto;font-size:9vw;left:36%;right:3%;white-space:normal;line-height:.98;text-align:right}
+ .creative-page[data-mode="2"] .creative-stage h2 span:first-child{bottom:auto;top:var(--film-title,18%);right:auto;left:3%;font-size:11vw}
  .player-help{font-size:12px;top:calc(100% + 1px)}
  .creative-page[data-mode="2"] .creative-result{bottom:9%}
  .creative-page .creative-intro{font-size:clamp(13px,3.6vw,17px)}
  .player-help a{min-height:44px}
+}
+/* Compact phone safe zones: keep the title, playback controls and results apart. */
+@media(max-width:360px) and (max-height:740px){
+ .creative-page[data-mode="2"] .creative-stage h2 span:first-child,
+ .creative-page[data-mode="2"] .creative-stage h2 span+span{scale:1}
+ .creative-page[data-mode="2"] .creative-result{bottom:8%;padding-top:8px}
+ .creative-page[data-mode="2"] .creative-result>div:first-child{line-height:1.25}
+ .creative-page[data-mode="2"] .creative-intro{left:var(--edge);right:var(--edge);top:8%;line-height:1.4}
+}
+@media(min-width:801px) and (max-height:619px){
+ .creative-page .creative-stage h2 span:first-child{font-size:min(10vw,17vh)}
+ .creative-page .creative-stage h2 span+span{font-size:min(7.3vw,12vh)}
 }
 /* No 3D ancestry, mask or back face on the actual playback surface. */
 html:not(.enhanced) .film-player[data-creative]{position:relative;top:auto;left:auto;transform:none;margin:90vh auto 80px}
