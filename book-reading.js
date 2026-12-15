@@ -1,3 +1,5 @@
+import{initPlayer}from './player.js';
+const player=initPlayer();
 const one=s=>document.querySelector(s);
 const all=s=>Array.from(document.querySelectorAll(s));
 const english=document.documentElement.lang==='en';
@@ -29,17 +31,17 @@ const modes=all('[data-mode]'),stages=all('[data-creative]');
 function setMode(index){
  modes.forEach((b,i)=>b.setAttribute('aria-pressed',String(index===i)));
  stages.forEach((el,i)=>{el.hidden=index!==i;if(el.hidden)el.querySelector('video')?.pause()});
- one('.reel').style.rotate=(index-1)*2+'deg';one('.reel').dataset.mode=index;
+ one('.reel').style.rotate=(index-1)*2+'deg';one('.reel').dataset.mode=index;one('.creative-page').dataset.mode=index;if(index!==2)player.pause();
 }
 one('.creative-controls').hidden=false;modes.forEach((b,i)=>b.onclick=()=>setMode(i));setMode(0);
-new IntersectionObserver(([v])=>{if(!v.isIntersecting)one('.reel video').pause()}).observe(one('.reel'));
+
 const list=all('.drawer'),background=all('body>main,.folio-nav,.bookmark'),focusable='a[href],button:not([disabled]),input,summary,video[controls],[tabindex="0"]';
 let current=null,opener=null;
 function showFromHash(){
  const dest=document.getElementById(location.hash.slice(1));
  const panel=dest?.classList.contains('drawer')?dest:null;
  if(panel?.id==='archive'&&history.state?.category){category=history.state.category;applyFilter()}
- const previous=current;current=panel;
+ const previous=current;current=panel;if(panel)player.pause();
  for(const d of list){d.classList.toggle('is-open',d===panel);d.inert=d!==panel;if(d!==panel)d.querySelectorAll('video').forEach(v=>v.pause())}
  for(const el of background)el.inert=Boolean(panel);
  document.body.style.overflowY=panel?'hidden':'';

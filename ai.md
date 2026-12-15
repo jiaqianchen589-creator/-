@@ -51,9 +51,9 @@
 
 [查看完整项目](https://jiaqianchen589-creator.github.io/-/index.html#project-aigc)
 
-### 久谦商业研究
+### 久谦咨询（Meritco Services）商业研究
 
-公开经历摘要。久谦咨询。9项研究的专家画像与问题拆解 研究 AI Agent、企业 SaaS、履约与长租业务，以一手专家信息核验采购和商业化机制。
+公开经历摘要。久谦咨询（Meritco Services）。9项研究的专家画像与问题拆解 研究 AI Agent、企业 SaaS、履约与长租业务，以一手专家信息核验采购和商业化机制。
 
 [查看完整项目](https://jiaqianchen589-creator.github.io/-/index.html#project-meritco)
 

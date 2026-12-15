@@ -1,4 +1,6 @@
 import {createGallery} from './space.js';
+import {createInteractions} from './interactions.js';
+import {handoff} from './interaction-math.js';
 const pick=s=>document.querySelector(s),many=s=>Array.from(document.querySelectorAll(s));
 const chapters=many('.scene[data-ch]'),pages=chapters.map(el=>el.querySelector('.folio-page'));
 const host=pick('.space-inner'),space=pick('.shared-space'),gallery=createGallery(host);
@@ -17,7 +19,10 @@ const identity=pick('.hero-identity'),header=pick('.folio-nav'),base=pick('.hero
 const device=pick('.product-focus'),trade=pick('.trade-print'),stage=pick('.creative-stage'),reel=pick('.reel');
 const papers=many('.sheet .folio-page'),haze=pick('.haze'),badges=many('.badge'),about=pick('#about'),index=pick('.collection-title');
 const readAt=[0,.57,.46,0,.33,.51,.59,.29,1];
-let activeSession=-1,manualY=null,inkShape=[];
+let activeSession=-1,manualY=null,inkShape=[],filmVisible=false;
+const interactions=createInteractions(request);
+const filmPlayer=pick('.film-player');
+let systemMask=null;
 const nodes=sel=>many(sel);
 function fit(){
  headline.style.transform=!compact?'scaleX('+(w*.94/headline.offsetWidth)+')':'';
@@ -65,7 +70,7 @@ function measure(preserve=false){
  const oldIndex=preserve&&enabled&&starts.length?Math.max(0,starts.findLastIndex(s=>scrollY>=s)):-1;
  const oldPhase=oldIndex>=0?(scrollY-starts[oldIndex])/lengths[oldIndex]:0;
  w=innerWidth;h=innerHeight;compact=w/h<=1.1||w<=800;
- fit();
+ fit();gallery.measure();interactions.refresh();
  // Window height is a layout constraint, not an animation capability.
  // The old 620px gate silently disabled desktop motion at common DPI / window sizes.
  const should=!reduced.matches;
@@ -92,6 +97,11 @@ function measure(preserve=false){
   const a=k/151*Math.PI*2,r=1+.117*Math.sin(4*a+.7)+.074*Math.sin(9*a)+.038*Math.cos(25*a)+.017*Math.cos(69*a);
   return [r*Math.cos(a),r*Math.sin(a)];
  });
+ const points=Array.from({length:64},(_,i)=>{const a=i/64*Math.PI*2,r=1+.12*Math.sin(a*3+.7)+.055*Math.cos(a*7)+.018*Math.sin(a*13);return [.5+Math.cos(a)*r*.3,.52+Math.sin(a)*r*.3]});
+ const mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2].join(' ');
+ const path='M'+mid(points.at(-1),points[0])+points.map((pt,i)=>' Q'+pt.join(' ')+' '+mid(pt,points[(i+1)%points.length])).join('')+' Z';
+ let defs=pick('#ink-definitions');if(!defs){defs=document.createElementNS('http://www.w3.org/2000/svg','svg');defs.id='ink-definitions';defs.setAttribute('width','0');defs.setAttribute('height','0');defs.innerHTML='<defs><clipPath id="system-ink" clipPathUnits="objectBoundingBox"><path/></clipPath></defs>';document.body.append(defs)}
+ systemMask=defs.querySelector('path');systemMask.setAttribute('d',path);
  request();
 }
 function iris(el,fraction,cy=.5){
@@ -113,12 +123,14 @@ function go(id){
 function render(now){
  raf=0;
  if(document.hidden||!enabled)return;
- const y=Math.max(scrollY,0),dt=Math.min(.054,Math.max(0,(now-prior)/1000));prior=now;
+ const y=Math.max(scrollY,0),dt=Math.min(.05,Math.max(0,(now-prior)/1000));prior=now;
  const p=starts.map((s,i)=>(y-s)/lengths[i]);
  const [a,b,c,d,e,f,g,k,j]=p;
  const reading=p.findLastIndex(v=>v>=-.0001);
  const current=Math.max(0,reading);
- const ready=!!pick('.drawer.is-open,dialog[open]');
+ const ready=!!pick('.drawer.is-open,dialog[open]')||!!document.fullscreenElement||!!filmPlayer.querySelector('video').webkitDisplayingFullscreen;
+ const handQ=(y-(starts[2]-.40*h))/(.98*h),relay=handoff(handQ);
+ const extra=interactions.tick(dt,now,{hero:a<.24,blocked:ready||opening,research:g>.28&&g<.82,contact:j>-.1});
  prevY=y;
  if(opening&&a>.99)endBook();
  const hero=a<1&&y<starts[1],between=b>=-.2&&b<1,operations=c>=-.18&&c<=1.012;
@@ -145,19 +157,13 @@ function render(now){
  }
  setVisible(space,c<.34);
  if(c<.34){
-  const fold=ease(a,.31,.945),land=ease(b,.01,.44),trigger=ease(b,.68,.89),dock=ease(c,-.08,.32);
-  if(!ready&&a<.24){
-   const rate=compact?.186:Math.PI*2/26;
-   const interaction=space.matches(':focus-within')?0:space.matches(':hover')?.25:1;
-   turn=(turn+dt*rate*interaction*(1-ease(a,.08,.24)))%(Math.PI*2);
-  }
-  // Resolve all planes into the same order before handing the lead to the phone.
-  gallery.set((turn>Math.PI?turn-Math.PI*2:turn)*(1-ease(a,.32,.82)),fold,angle,180*(ease(b,.79,.995)-ease(c,.08,.3)));
+  const fold=ease(a,.31,.945),land=ease(b,.01,.44),trigger=ease(handQ,0,.2),dock=relay.device;
+  gallery.set(interactions.phase(),fold,0,relay.flip);
   const left=(compact?0:-.201*w)*land*(1-trigger),down=compact?-.12*h:.11*h;
   const py=lerp(lerp(0,down,land),h*.01,trigger);
   const scale=lerp(1,compact?(w>620?.57:.72):.85,land)+.24*dock;
   shift(host,left,py,scale);
-  space.style.opacity=1-ease(dock,.56,.98);
+  space.style.opacity=1-relay.retire;
   space.inert=a>.28;
   space.style.maskImage=a>.48?'none':'';
   host.querySelector('.p0').classList.toggle('architect',b>.21&&c<.06);
@@ -172,12 +178,13 @@ function render(now){
   reveal(note,ease(b,.18,.43)*(1-exit));
  }
  if(operations){
-  const enter=ease(c,-.157,.156),dock=ease(c,-.08,.32);
-  iris(pages[2],enter,.52);
+  const enter=relay.ink,dock=relay.device;
+  pages[2].style.clipPath=enter>=.999?'none':'url(#system-ink)';
+  const size=Math.max(.0001,enter*3.7);systemMask.setAttribute('transform',`translate(.5 .52) scale(${size}) translate(-.5 -.52)`);
   device.style.transform=`translate(-50%,-50%) scale(${.43+.57*dock}) rotateY(${(1-dock)*42}deg)`;
-  device.style.opacity=ease(dock,.27,1);
+  device.style.opacity=dock;
   nodes('.timeprint span').forEach((el,i)=>shift(el,(i?1:-1)*w*.31*(1-dock),0));
-  reveal(pick('.system-page h2'),ease(c,.02,.25));
+  reveal(pick('.system-page h2'),relay.title);
   nodes('.flow span').forEach((el,i)=>reveal(el,ease(c,.2+i*.05,.31+i*.05)));
  }
  if(list){
@@ -204,14 +211,17 @@ function render(now){
  }
  setVisible(haze,e>.65&&k<.01);
  if(e>.65&&k<.01)move(haze,`translateX(${(clamp((f+.25)/2.3)-.5)*9}%) scale(1.16) rotate(${clamp(f)*2}deg)`);
+ const visibleFilm=filming&&f>=.12&&f<=.84&&!pick('.drawer.is-open,dialog[open]');
+ if(visibleFilm!==filmVisible){filmVisible=visibleFilm;document.dispatchEvent(new CustomEvent('portfolio:film-visibility',{detail:visibleFilm}))}
  if(filming){
   const rise=ease(f,-.055,.34),out=ease(f,.774,1),show=rise*(1-out);
   shift(stage,0,0,show);
+  filmPlayer.style.opacity=show;filmPlayer.style.translate=`0 ${(1-show)*h*.12}px`;
   move(reel,`translate(-50%,-50%) rotateY(${26-39*rise+angle*4+54*out}deg) rotateZ(${6+out*23}deg)`);
   nodes('.strip').forEach((el,i)=>el.style.translate=`${(i%2?-1:1)*(1-show)*-25}% ${25*(1-show)}%`);
   reveal(pick('.creative-intro'),show);reveal(pick('.creative-result'),show);
   iris(stage,ease(show,0,.92));
-  if((f>.84||f<.12)&&!pick('.reel video').paused)pick('.reel video').pause();
+
  }
  if(global){
   const arrive=ease(g,0,.29);
@@ -242,7 +252,7 @@ function render(now){
   shift(pick('.sign-off .mark'),0,0,.65+.35*enter);
   prop(pick('.talk'),'--rule',ease(j,-.07,.63));reveal(pick('.talk'),ease(j,-.2,.37));
  }
- if(opening||!ready&&a<.24||Math.abs(angle-aim)>.01)request();
+ if(opening||extra||Math.abs(angle-aim)>.01)request();
  
 }
 function request(){if(!raf)raf=requestAnimationFrame(render)}
@@ -256,7 +266,7 @@ addEventListener('popstate',request);
 addEventListener('scroll',request,{passive:true});
 addEventListener('resize',()=>measure(true));
 addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){aim=e.clientX/innerWidth*2-1;request()}},{passive:true});
-document.addEventListener('visibilitychange',request);
+document.addEventListener('visibilitychange',()=>{prior=performance.now();request()});
 document.addEventListener('click',e=>{
  if(e.target.closest('[data-session]'))manualY=scrollY;
  const a=e.target.closest('a[href^="#"]');
